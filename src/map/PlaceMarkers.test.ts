@@ -20,3 +20,12 @@ describe('markerStyle', () => {
     expect(markerStyle(mk(1), true, true)).toMatchObject({ fillColor: '#9b2f2a', color: '#2a2118', dashArray: '3 2' });
   });
 });
+
+describe('markerStyle at night', () => {
+  it('draws the same marks in lamplight colours', () => {
+    const p = { tier: 1 } as Parameters<typeof markerStyle>[0];
+    expect(markerStyle(p, false, false, true)).toMatchObject({ radius: 9, fillColor: '#cf5f50', color: '#1a120b' });
+    expect(markerStyle(p, true, false, true)).toMatchObject({ color: '#9ac78d' });
+    expect(markerStyle(p, false, true, true)).toMatchObject({ color: '#f0e2c0', dashArray: '3 2' });
+  });
+});

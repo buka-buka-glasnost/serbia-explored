@@ -3,10 +3,12 @@ import { GeoJSON, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import { selectArea, useApp } from '../state/store';
 import { reducedMotion } from './motion';
+import { mapColors, useDark } from './mapTheme';
 
 export function AreaLayer() {
   const map = useMap();
   const area = useApp(selectArea);
+  const { area: ink } = mapColors(useDark());
   const picking = useApp((s) => s.picking);
 
   useMapEvents({
@@ -36,7 +38,7 @@ export function AreaLayer() {
       key={area.properties.id}
       data={area}
       interactive={false}
-      style={{ color: '#23395b', weight: 2.5, fillColor: '#23395b', fillOpacity: 0.06 }}
+      style={{ color: ink, weight: 2.5, fillColor: ink, fillOpacity: 0.06 }}
     />
   );
 }

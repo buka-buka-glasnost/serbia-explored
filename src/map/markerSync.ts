@@ -3,6 +3,7 @@ import type { Lang, Place } from '../shared/types';
 import { placeName } from '../i18n/i18n';
 import { markerStyle } from './markerStyle';
 import './rhombMarker';
+import { mapColors } from './mapTheme';
 
 /** The part of a marker cluster group the sync uses. */
 export interface MarkerGroup {
@@ -16,21 +17,21 @@ export interface MarkerState {
   selectedId: string | null;
   /** Area-based opacity, 1 when no area is selected. */
   opacity: (id: string) => number;
+  /** Night colours (the device's dark setting). */
+  dark?: boolean;
 }
-
-const SELECTED_RING = '#23395b'; // --accent, indigo
 
 /** Fired on the map with `{ id }` once the camera has arrived at the selected place. */
 export const PLACE_ARRIVE = 'placearrive';
 
 /** Full Leaflet style of one marker: tier fill, visit/trip ring, selection ring and area opacity. */
-export function fullMarkerStyle(p: Place, visited: boolean, inTrip: boolean, selected: boolean, opacity: number): L.CircleMarkerOptions {
-  const base = markerStyle(p, visited, inTrip);
+export function fullMarkerStyle(p: Place, visited: boolean, inTrip: boolean, selected: boolean, opacity: number, dark = false): L.CircleMarkerOptions {
+  const base = markerStyle(p, visited, inTrip, dark);
   return {
     ...base,
     // set explicitly so a restyle also clears a dash left by an earlier style
     dashArray: selected ? undefined : base.dashArray,
-    ...(selected ? { radius: base.radius + 3, color: SELECTED_RING, weight: 3.5 } : {}),
+    ...(selected ? { radius: base.radius + 3, color: mapColors(dark).selected, weight: 3.5 } : {}),
     fillOpacity: 0.9 * opacity,
     opacity,
   };
@@ -98,10 +99,11 @@ export class MarkerSync {
     const inTrip = s.inTrip(id);
     const selected = s.selectedId === id;
     const opacity = s.opacity(id);
-    const key = `${+visited}${+inTrip}${+selected}${opacity}`;
+    const dark = s.dark ?? false;
+    const key = `${+visited}${+inTrip}${+selected}${+dark}${opacity}`;
     if (this.styleKeys.get(id) === key) return;
     this.styleKeys.set(id, key);
-    m.setStyle(fullMarkerStyle(this.places.get(id)!, visited, inTrip, selected, opacity));
+    m.setStyle(fullMarkerStyle(this.places.get(id)!, visited, inTrip, selected, opacity, dark));
     if (selected) m.bringToFront();
   }
 }

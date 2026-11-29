@@ -3,6 +3,7 @@ import { GeoJSON, Pane } from 'react-leaflet';
 import { useApp } from '../state/store';
 import { loadKosovoOutline, loadOutlines } from '../data/loadData';
 import { worldMask } from './worldMask';
+import { mapColors, useDark } from './mapTheme';
 
 type Outlines = Awaited<ReturnType<typeof loadOutlines>>;
 interface Decor { outlines: Outlines | null; kosovo: GeoJSON.Feature | null }
@@ -21,6 +22,7 @@ async function loadDecor(): Promise<Decor> {
  */
 export function KosovoLayer() {
   const shown = useApp((s) => s.settings.kosovoShown);
+  const c = mapColors(useDark());
   const [decor, setDecor] = useState<Decor>({ outlines: null, kosovo: null });
 
   useEffect(() => {
@@ -43,18 +45,18 @@ export function KosovoLayer() {
             key={shown ? 'with' : 'without'}
             data={mask}
             interactive={false}
-            style={{ stroke: false, fillColor: '#2a2118', fillOpacity: 0.3, fillRule: 'evenodd' }}
+            style={{ stroke: false, fillColor: c.mask, fillOpacity: c.maskOpacity, fillRule: 'evenodd' }}
           />
           {/* the border in the flag's colours: a red line with a blue core */}
-          <GeoJSON key={`red-${shown}`} data={border!} interactive={false} style={{ fill: false, color: '#9b2f2a', weight: 4.5, opacity: 0.85 }} />
-          <GeoJSON key={`blue-${shown}`} data={border!} interactive={false} style={{ fill: false, color: '#23395b', weight: 1.6 }} />
+          <GeoJSON key={`red-${shown}`} data={border!} interactive={false} style={{ fill: false, color: c.borderRed, weight: 4.5, opacity: 0.85 }} />
+          <GeoJSON key={`blue-${shown}`} data={border!} interactive={false} style={{ fill: false, color: c.borderBlue, weight: 1.6 }} />
         </Pane>
       )}
       {decor.kosovo && shown && (
         <GeoJSON
           data={decor.kosovo}
           interactive={false}
-          style={{ fill: false, color: '#8a6fa5', weight: 2, dashArray: '6 4' }}
+          style={{ fill: false, color: c.kosovo, weight: 2, dashArray: '6 4' }}
         />
       )}
     </>

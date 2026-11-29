@@ -98,3 +98,19 @@ describe('MarkerSync', () => {
     expect(q1).not.toBe(q2);
   });
 });
+
+describe('MarkerSync at night', () => {
+  it('restyles the visible markers when the theme changes, and back', () => {
+    const p = makePlace('Q1', { tier: 1 });
+    const create = vi.spyOn(L, 'rhombMarker');
+    const sync = new MarkerSync({ addLayers: () => undefined, removeLayers: () => undefined }, 'en', () => undefined);
+    const day: MarkerState = { visited: () => false, inTrip: () => false, selectedId: null, opacity: () => 1 };
+    sync.setVisible([p], day);
+    const m = create.mock.results[0].value as L.CircleMarker;
+    const dayFill = m.options.fillColor;
+    sync.restyle({ ...day, dark: true });
+    expect(m.options.fillColor).toBe('#cf5f50');
+    sync.restyle(day);
+    expect(m.options.fillColor).toBe(dayFill);
+  });
+});

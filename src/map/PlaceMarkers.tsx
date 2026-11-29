@@ -7,6 +7,7 @@ import { useApp } from '../state/store';
 import { useVisiblePlaces } from '../state/visiblePlaces';
 import { areaOpacity } from '../logic/areas';
 import { MarkerSync, PLACE_ARRIVE, type MarkerState } from './markerSync';
+import { useDark } from './mapTheme';
 
 export { markerStyle } from './markerStyle';
 
@@ -23,6 +24,7 @@ export function PlaceMarkers() {
   const trip = useApp((s) => s.trip);
   const selectedId = useApp((s) => s.selectedId);
   const lang = useApp((s) => s.settings.lang);
+  const dark = useDark();
   const { filtered, split } = useVisiblePlaces();
   const syncRef = useRef<MarkerSync | null>(null);
   // The selection ring appears when the camera arrives, not before the flight starts.
@@ -67,9 +69,10 @@ export function PlaceMarkers() {
       visited: (id) => !!visits[id],
       inTrip: (id) => tripIds.has(id),
       selectedId: ringId,
+      dark,
       opacity: (id) => opacities?.get(id) ?? 1,
     };
-  }, [visits, trip, ringId, opacities]);
+  }, [visits, trip, ringId, opacities, dark]);
   const stateRef = useRef(state);
   stateRef.current = state;
 

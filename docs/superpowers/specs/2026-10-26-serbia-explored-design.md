@@ -197,6 +197,7 @@ Considered:
 - **Type:** headings in Monomakh, a poluustav: the book hand of medieval Serbian manuscripts (*revised 2026-11-25 by the owner, who wanted the type more traditional*). Text in Noto Sans and numbers in Source Serif 4, both of which draw the Serbian forms of б, г, д, п, т when the app is in Serbian.
 - **Icons:** one line icon set (no emoji). Culture is a Serbian-Byzantine church dome; nature is the Pančić spruce, which grows only in Serbia.
 - **Place card as a manuscript page** (*added 2026-11-28*): the description opens with an illuminated initial (a large oxblood letter in the manuscript hand); kilim ornaments divide the sections; a visited place gets a red wax seal and the visit date ("Посећено 12. новембар 2026.").
+- **Lamplight, the night mode** (*added 2026-11-29*): when the device is set to dark, the same manuscript is read by candle: walnut and soot surfaces, gold ink, candle-gold buttons, and a dark, warm map with deeper shadows at its edges. It follows the device's setting; there is no switch in the app.
 - **Ornament: the Pirot kilim.** A band of kilim motifs (a red stepped rhomb with a blue heart) under the app title, the welcome heading and the top of each place card; the welcome icons sit in kilim rhombs.
 - **Map:** places and clusters are kilim rhombs (clusters white with a flag-blue edge); Serbia's border is drawn as a red line with a blue core; a chosen area gets a flag-blue outline. The base map is the standard OpenStreetMap, faded and warmed like an old print, darkening towards its edges like a map under lamplight.
 

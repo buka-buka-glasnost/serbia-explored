@@ -2,6 +2,7 @@
 /* An old manuscript: the Serbian tricolour faded into ink on parchment (oxblood, indigo, iron-gall),
    with the coat of arms' gold. */
 :root {
+  color-scheme: light;
   --flag-red: #9b2f2a;
   --flag-blue: #23395b;
   --flag-white: #efe4cc;
@@ -11,6 +12,8 @@
   --accent-soft: #d8d2c0;
   --accent-border: #9aa0ad;
   --on-accent: #f6efdf;
+  --button: var(--accent);
+  --button-hover: var(--accent-hover);
   --red-soft: #e8cfc0;
   --red-ink: #7a231e;
   --text: #2a2118;
@@ -23,7 +26,7 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .21 0 0 0 0 .09 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
   --worn-edge: inset 0 0 38px rgba(111, 78, 33, .24);
   /* a thin double ink rule just inside the edge */
-  --ink-frame: inset 0 0 0 1px rgba(42, 33, 24, .5), inset 0 0 0 3px var(--surface), inset 0 0 0 4px rgba(42, 33, 24, .35);
+  --ink-frame: inset 0 0 0 1px rgb(var(--ink) / .5), inset 0 0 0 3px var(--surface), inset 0 0 0 4px rgb(var(--ink) / .35);
   /* Headings in Monomakh: poluustav, the book hand of medieval Serbian manuscripts (one weight only, never faux-bolded).
      Numbers use Source Serif 4 for clear, even digits. Both body fonts draw the Serbian б, г, д, п, т. */
   --font-display: 'Monomakh', 'Source Serif 4', Georgia, serif;
@@ -39,10 +42,78 @@
   --tier4: #7d7262;
   /* red over blue over white, as on the flag, in faded inks */
   --tricolour: linear-gradient(to bottom, var(--flag-red) 0 33.34%, var(--flag-blue) 33.34% 66.67%, var(--flag-white) 66.67%);
+  --ink: 42 33 24; /* lines and frames */
+  --rule: 185 164 126; /* faint sepia rules */
+  --done-bg: #dfe2c6;
+  --done-border: #a9b48a;
+  --map-land: #a89a80;
+  /* an old printed map: faded, warm, slightly soft */
+  --tile-filter: sepia(0.45) saturate(0.55) contrast(0.92) brightness(0.97);
+  --vignette: radial-gradient(ellipse at center, transparent 55%, rgba(42, 25, 10, .4) 100%);
+  --cluster: rgba(239, 228, 204, .96);
+  --attribution: rgba(239, 228, 204, .85);
+  --photo-filter: sepia(0.22) saturate(0.85) contrast(0.97);
+  --picker-filter: sepia(1) saturate(.6) brightness(.55);
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='%23f6efdf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%232a2118' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3 3 9' fill='none' stroke='%232a2118' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --rhomb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 12 6 6 12 0 6Z' fill='%239b2f2a'/%3E%3Cpath d='M6 2.6 9.4 6 6 9.4 2.6 6Z' fill='%23efe4cc'/%3E%3Cpath d='M6 4 8 6 6 8 4 6Z' fill='%2323395b'/%3E%3C/svg%3E");
   --radius: 2px;
   --shadow: 0 1px 0 rgba(42, 33, 24, .2), 0 8px 22px rgba(42, 25, 10, .32);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ---------- Lamplight: the device's dark setting ---------- */
+/* The same manuscript read by candle: walnut and soot, gold ink, inks lifted until they read. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --flag-red: #d4705f;
+    --flag-blue: #a9bdd9;
+    --gold: #d0a04a;
+    --accent-hover: #c3d2e7;
+    --accent-soft: #3a342c;
+    --accent-border: #5c6b84;
+    --on-accent: #1a120b;
+    --button: #c99a4a; /* candle gold */
+    --button-hover: #d9ae63;
+    --red-soft: #4a2520;
+    --red-ink: #f0b9ad;
+    --text: #ead9b4;
+    --muted: #bda67c;
+    --border: #5c4729;
+    --surface: #241a12;
+    --surface-2: #30241a;
+    --field: #1a120b;
+    --danger: #d4705f;
+    --visited: #9ac78d;
+    --tier1: #cf5f50;
+    --tier2: #d0a04a;
+    --tier3: #8aa6d6;
+    --tier4: #a89b86;
+    --ink: 217 182 120;
+    --rule: 110 84 48;
+    --done-bg: #2c3522;
+    --done-border: #56683f;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .66 0 0 0 0 .4 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");
+    --worn-edge: inset 0 0 46px rgba(0, 0, 0, .55);
+    --shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .6);
+    --tricolour: linear-gradient(to bottom, #a3423a 0 33.34%, #3f5f8f 33.34% 66.67%, #d8c8a4 66.67%);
+    --kilim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M12 0 18 6 12 12 6 6Z' fill='%23cf5f50'/%3E%3Cpath d='M12 2.5 15.5 6 12 9.5 8.5 6Z' fill='%23241a12'/%3E%3Cpath d='M12 4 14 6 12 8 10 6Z' fill='%23a9bdd9'/%3E%3Cpath d='M0 5h4v2H0zM20 5h4v2h-4z' fill='%23a9bdd9'/%3E%3C/svg%3E");
+    --rhomb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 12 6 6 12 0 6Z' fill='%23cf5f50'/%3E%3Cpath d='M6 2.6 9.4 6 6 9.4 2.6 6Z' fill='%23241a12'/%3E%3Cpath d='M6 4 8 6 6 8 4 6Z' fill='%23a9bdd9'/%3E%3C/svg%3E");
+    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='%231a120b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23ead9b4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3 3 9' fill='none' stroke='%23ead9b4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    --map-land: #17100a;
+    /* the old map at night: light and dark swapped, then warmed */
+    --tile-filter: invert(0.84) hue-rotate(180deg) sepia(0.8) saturate(1.05) brightness(0.92) contrast(0.95);
+    --vignette: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .6) 100%);
+    --cluster: rgba(36, 26, 18, .96);
+    --attribution: rgba(36, 26, 18, .85);
+    --photo-filter: sepia(0.3) saturate(0.8) brightness(0.82);
+    --picker-filter: sepia(1) saturate(.8) brightness(.9);
+  }
 }
 
 html, body, #root { height: 100%; margin: 0; }
@@ -67,7 +138,7 @@ input[type='search']:focus-visible, input[type='date']:focus-visible, select:foc
   transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
 }
 .btn-primary {
-  background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600; letter-spacing: .02em;
+  background: var(--button); color: var(--on-accent); border-color: transparent; font-weight: 600; letter-spacing: .02em;
 }
 .btn:active, .tabs button:active, .lang-switch button:active, .chip:active { transform: scale(0.97); }
 button:disabled, button:disabled:active { opacity: .5; cursor: default; transform: none; }
@@ -75,7 +146,7 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { border-color: #8f7a55; background: var(--surface-2); }
-  .btn-primary:not(.done):hover { background: var(--accent-hover); border-color: transparent; }
+  .btn-primary:not(.done):hover { background: var(--button-hover); border-color: transparent; }
   .btn-link:hover { color: var(--text); }
   .place-row:hover { background: var(--surface-2); }
   .area-suggestions li:hover { background: var(--accent-soft); }
@@ -189,7 +260,7 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 .card-close {
   position: absolute; top: 8px; right: 8px; z-index: 3; display: flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
-  background: rgba(42, 33, 24, .78); color: var(--on-accent); box-shadow: 0 0 0 2px rgba(239, 228, 204, .9), 0 2px 6px rgba(0, 0, 0, .35);
+  background: rgba(42, 33, 24, .78); color: #f6efdf; box-shadow: 0 0 0 2px rgba(239, 228, 204, .9), 0 2px 6px rgba(0, 0, 0, .35);
   font-size: 20px; line-height: 1; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 150ms ease;
 }
 .card-close .icon { width: 18px; height: 18px; stroke-width: 2.2; }
@@ -197,7 +268,7 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 .card-close:active { transform: scale(0.94); }
 .card-photo { position: relative; margin: 0; aspect-ratio: 16 / 9; background: var(--surface-2); border-radius: 12px 12px 0 0; overflow: hidden; }
 /* photos age a little, like prints kept in a book */
-.card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(0.22) saturate(0.85) contrast(0.97); }
+.card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: var(--photo-filter); }
 .card-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 8px 4px; background: linear-gradient(transparent, rgba(0,0,0,.55)); font-size: 10px; line-height: 1.3; }
 .card-photo figcaption a { color: #fff; text-decoration: none; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
 .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; padding: 0; }
@@ -215,7 +286,7 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 .card-links .icon { width: 13px; height: 13px; margin-left: 4px; vertical-align: -0.1em; }
 .card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .card-actions .btn-primary { width: 100%; padding: 9px 12px; }
-.card-actions .btn-primary.done, .card-actions .btn-primary.done:hover { background: #dfe2c6; color: var(--visited); border-color: #a9b48a; opacity: 1; }
+.card-actions .btn-primary.done, .card-actions .btn-primary.done:hover { background: var(--done-bg); color: var(--visited); border-color: var(--done-border); opacity: 1; }
 .card-actions .row { display: flex; gap: 8px; }
 .card-actions .row > .btn { flex: 1; }
 .card-actions .btn-link { align-self: center; }
@@ -232,7 +303,7 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 .add-photo .icon { width: 18px; height: 18px; }
 .add-photo:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .thumbs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
-.thumb { position: relative; width: 60px; height: 60px; border-radius: 6px; overflow: hidden; background: #eee; }
+.thumb { position: relative; width: 60px; height: 60px; border-radius: 6px; overflow: hidden; background: var(--surface-2); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumb button .icon { width: 12px; height: 12px; stroke-width: 2.6; }
 .thumb button { display: flex; align-items: center; justify-content: center; cursor: pointer; position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; padding: 0; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; line-height: 1; }
@@ -240,9 +311,9 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 /* ---------- Map ---------- */
 /* Quieter base map so the tier colours carry the meaning; markers and overlays are unaffected. */
 /* the shaded land colour: zooming out shows this at the edges until the new tiles arrive */
-.leaflet-container { background: #a89a80; font-family: inherit; }
+.leaflet-container { background: var(--map-land); font-family: inherit; }
 /* an old printed map: faded, warm, slightly soft */
-.leaflet-tile-pane { filter: sepia(0.45) saturate(0.55) contrast(0.92) brightness(0.97); }
+.leaflet-tile-pane { filter: var(--tile-filter); }
 
 /* ---------- Map controls ---------- */
 .leaflet-bar.kosovo-control, .leaflet-bar.legend { border: 0; border-radius: var(--radius); box-shadow: 0 1px 4px rgba(16, 24, 40, .2); }
@@ -276,7 +347,7 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 .cluster { display: flex; align-items: center; justify-content: center; color: var(--text); font: 700 12px/1 var(--font-body); font-variant-numeric: tabular-nums; }
 .cluster::before {
   content: ''; position: absolute; inset: 15%; border-radius: 3px; transform: rotate(45deg);
-  background: rgba(239, 228, 204, .96); border: 2px solid var(--accent); box-shadow: 0 1px 4px rgba(16, 24, 40, .25);
+  background: var(--cluster); border: 2px solid var(--accent); box-shadow: 0 1px 4px rgba(16, 24, 40, .25);
 }
 .cluster span { position: relative; }
 
@@ -476,33 +547,33 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 .welcome-foot, .sheet-handle {
   background-color: var(--surface); background-image: var(--grain);
 }
-.side-panel { box-shadow: var(--worn-edge); border-right-color: rgba(42, 33, 24, .35); }
+.side-panel { box-shadow: var(--worn-edge); border-right-color: rgb(var(--ink) / .35); }
 .sheet-bg { box-shadow: var(--worn-edge); }
 .place-card, .welcome { box-shadow: var(--ink-frame), var(--worn-edge), var(--shadow); }
 .place-card { border-radius: 3px; }
 .welcome { border-radius: 3px; }
 .kosovo-control, .legend, .kosovo-note, .leaflet-bar:has(.leaflet-control-zoom-in), .leaflet-bar.info-control {
-  box-shadow: 0 0 0 1px rgba(42, 33, 24, .45), 0 3px 8px rgba(42, 25, 10, .25);
+  box-shadow: 0 0 0 1px rgb(var(--ink) / .45), 0 3px 8px rgba(42, 25, 10, .25);
 }
 .leaflet-bar.info-control, .info-button, .card-close { border-radius: 3px; }
 .kosovo-control, .legend, .kosovo-note { border-radius: 2px; }
-.place-row { background: transparent; border-bottom-color: rgba(185, 164, 126, .45); }
+.place-row { background: transparent; border-bottom-color: rgb(var(--rule) / .45); }
 .list-heading { background: var(--surface-2); }
 .lang-switch, .lang-switch button, .chip, .badge, .welcome-icon, .area-suggestions, .area-suggestions li, .thumb, .card-access, .welcome-close { border-radius: 2px; }
-.badge { background: var(--surface-2); box-shadow: inset 0 0 0 1px rgba(185, 164, 126, .7); }
+.badge { background: var(--surface-2); box-shadow: inset 0 0 0 1px rgb(var(--rule) / .7); }
 .badge.tier1 { box-shadow: inset 0 0 0 1px rgba(155, 47, 42, .35); }
 .chip { background: var(--field); }
-.lang-switch button[aria-pressed='true'] { background: var(--field); box-shadow: inset 0 0 0 1px rgba(42, 33, 24, .35); }
-.card-access { background: var(--surface-2); box-shadow: inset 0 0 0 1px rgba(185, 164, 126, .6); }
-.leaflet-container .leaflet-control-attribution { background: rgba(239, 228, 204, .85); color: var(--muted); }
+.lang-switch button[aria-pressed='true'] { background: var(--field); box-shadow: inset 0 0 0 1px rgb(var(--ink) / .35); }
+.card-access { background: var(--surface-2); box-shadow: inset 0 0 0 1px rgb(var(--rule) / .6); }
+.leaflet-container .leaflet-control-attribution { background: var(--attribution); color: var(--muted); }
 .leaflet-control-attribution a { color: var(--accent); }
 /* lamplight: the map darkens towards its edges (over the map, under the controls) */
 .leaflet-container::after {
   content: ''; position: absolute; inset: 0; z-index: 450; pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(42, 25, 10, .4) 100%);
+  background: var(--vignette);
 }
 @media (max-width: 767px) {
-  .top-bar-pill, .top-bar-chip, .top-bar .progress.compact, .sheet-field { border-radius: 3px; border-color: rgba(42, 33, 24, .4); box-shadow: var(--worn-edge), 0 3px 10px rgba(42, 25, 10, .3); }
+  .top-bar-pill, .top-bar-chip, .top-bar .progress.compact, .sheet-field { border-radius: 3px; border-color: rgb(var(--ink) / .4); box-shadow: var(--worn-edge), 0 3px 10px rgba(42, 25, 10, .3); }
   .place-card.bottom-sheet { border-radius: 3px 3px 0 0; }
   .welcome { border-radius: 3px 3px 0 0; }
 }
@@ -510,29 +581,29 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 /* ---------- Form controls, scrollbars and tooltips in the manuscript style ---------- */
 /* No browser-default controls: they look like any modern website. */
 input[type='checkbox'] {
-  appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border: 1.5px solid rgba(42, 33, 24, .7); border-radius: 1px;
+  appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border: 1.5px solid rgb(var(--ink) / .7); border-radius: 1px;
   background: var(--field) center / 14px no-repeat; cursor: pointer; vertical-align: -3px;
 }
-input[type='checkbox']:checked { background-color: var(--accent); border-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='%23f6efdf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+input[type='checkbox']:checked { background-color: var(--accent); border-color: var(--accent); background-image: var(--tick); }
 select {
   appearance: none; padding-right: 28px; cursor: pointer;
-  background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%232a2118' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center / 12px;
+  background: var(--field) var(--chevron) no-repeat right 9px center / 12px;
 }
 input[type='search']::-webkit-search-cancel-button {
   -webkit-appearance: none; appearance: none; width: 12px; height: 12px; cursor: pointer; opacity: .7;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3 3 9' fill='none' stroke='%232a2118' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: var(--cross) center / contain no-repeat;
 }
-input[type='date']::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .75; filter: sepia(1) saturate(.6) brightness(.55); }
+input[type='date']::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .75; filter: var(--picker-filter); }
 * { scrollbar-width: thin; scrollbar-color: rgba(111, 78, 33, .45) transparent; }
 ::selection { background: rgba(155, 47, 42, .22); }
 .leaflet-tooltip {
-  padding: 4px 8px; border: 1px solid rgba(42, 33, 24, .5); border-radius: 2px; color: var(--text);
+  padding: 4px 8px; border: 1px solid rgb(var(--ink) / .5); border-radius: 2px; color: var(--text);
   background: var(--surface) var(--grain); box-shadow: 0 2px 6px rgba(42, 25, 10, .3); font: 13px/1.3 var(--font-body);
 }
-.leaflet-tooltip-top::before { border-top-color: rgba(42, 33, 24, .5); }
-.leaflet-tooltip-bottom::before { border-bottom-color: rgba(42, 33, 24, .5); }
-.leaflet-tooltip-left::before { border-left-color: rgba(42, 33, 24, .5); }
-.leaflet-tooltip-right::before { border-right-color: rgba(42, 33, 24, .5); }
+.leaflet-tooltip-top::before { border-top-color: rgb(var(--ink) / .5); }
+.leaflet-tooltip-bottom::before { border-bottom-color: rgb(var(--ink) / .5); }
+.leaflet-tooltip-left::before { border-left-color: rgb(var(--ink) / .5); }
+.leaflet-tooltip-right::before { border-right-color: rgb(var(--ink) / .5); }
 
 /* ---------- Title page (loading) and the error page ---------- */
 .fullscreen-msg { background: var(--surface) var(--grain); box-shadow: var(--worn-edge); padding: 24px; box-sizing: border-box; text-align: center; }
@@ -555,9 +626,9 @@ input[type='date']::-webkit-calendar-picker-indicator { cursor: pointer; opacity
 .ornament {
   height: 12px; margin: 14px 0 2px;
   background:
-    linear-gradient(rgba(42, 33, 24, .35), rgba(42, 33, 24, .35)) left center / calc(50% - 14px) 1px no-repeat,
-    linear-gradient(rgba(42, 33, 24, .35), rgba(42, 33, 24, .35)) right center / calc(50% - 14px) 1px no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 12 6 6 12 0 6Z' fill='%239b2f2a'/%3E%3Cpath d='M6 2.6 9.4 6 6 9.4 2.6 6Z' fill='%23efe4cc'/%3E%3Cpath d='M6 4 8 6 6 8 4 6Z' fill='%2323395b'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+    linear-gradient(rgb(var(--ink) / .35), rgb(var(--ink) / .35)) left center / calc(50% - 14px) 1px no-repeat,
+    linear-gradient(rgb(var(--ink) / .35), rgb(var(--ink) / .35)) right center / calc(50% - 14px) 1px no-repeat,
+    var(--rhomb) center / 12px 12px no-repeat;
 }
 .ornament + .card-access { margin-top: 10px; }
 .ornament + .card-actions { margin-top: 12px; }
