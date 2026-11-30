@@ -95,6 +95,26 @@ const PATHS = {
       <path d="M8.2 18.5H15a3.2 3.2 0 0 0 0-6.4H9.5a3.2 3.2 0 0 1 0-6.4h3" strokeDasharray="2.2 2.4" />
     </>
   ),
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
+    </>
+  ),
+  // night is read by candle
+  candle: (
+    <>
+      <path d="M12 2.5c2 2.3 3 3.8 3 5.2a3 3 0 0 1-6 0c0-1.4 1-2.9 3-5.2z" />
+      <path d="M12 10.7v2.3M9 13h6v8.5H9zM6 21.5h12" />
+    </>
+  ),
+  // half day, half night
+  auto: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+    </>
+  ),
   // a box with an arrow into it: keeping a backup
   backup: (
     <>

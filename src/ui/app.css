@@ -64,56 +64,54 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* ---------- Lamplight: the device's dark setting ---------- */
+/* ---------- Lamplight: night, by the device's setting or the switch (src/ui/theme.ts) ---------- */
 /* The same manuscript read by candle: walnut and soot, gold ink, inks lifted until they read. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --flag-red: #d4705f;
-    --flag-blue: #a9bdd9;
-    --gold: #d0a04a;
-    --accent-hover: #c3d2e7;
-    --accent-soft: #3a342c;
-    --accent-border: #5c6b84;
-    --on-accent: #1a120b;
-    --button: #c99a4a; /* candle gold */
-    --button-hover: #d9ae63;
-    --red-soft: #4a2520;
-    --red-ink: #f0b9ad;
-    --text: #ead9b4;
-    --muted: #bda67c;
-    --border: #5c4729;
-    --surface: #241a12;
-    --surface-2: #30241a;
-    --field: #1a120b;
-    --danger: #d4705f;
-    --visited: #9ac78d;
-    --tier1: #cf5f50;
-    --tier2: #d0a04a;
-    --tier3: #8aa6d6;
-    --tier4: #a89b86;
-    --ink: 217 182 120;
-    --rule: 110 84 48;
-    --done-bg: #2c3522;
-    --done-border: #56683f;
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .66 0 0 0 0 .4 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");
-    --worn-edge: inset 0 0 46px rgba(0, 0, 0, .55);
-    --shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .6);
-    --tricolour: linear-gradient(to bottom, #a3423a 0 33.34%, #3f5f8f 33.34% 66.67%, #d8c8a4 66.67%);
-    --kilim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M12 0 18 6 12 12 6 6Z' fill='%23cf5f50'/%3E%3Cpath d='M12 2.5 15.5 6 12 9.5 8.5 6Z' fill='%23241a12'/%3E%3Cpath d='M12 4 14 6 12 8 10 6Z' fill='%23a9bdd9'/%3E%3Cpath d='M0 5h4v2H0zM20 5h4v2h-4z' fill='%23a9bdd9'/%3E%3C/svg%3E");
-    --rhomb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 12 6 6 12 0 6Z' fill='%23cf5f50'/%3E%3Cpath d='M6 2.6 9.4 6 6 9.4 2.6 6Z' fill='%23241a12'/%3E%3Cpath d='M6 4 8 6 6 8 4 6Z' fill='%23a9bdd9'/%3E%3C/svg%3E");
-    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='%231a120b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23ead9b4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3 3 9' fill='none' stroke='%23ead9b4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
-    --map-land: #17100a;
-    /* the old map at night: light and dark swapped, then warmed */
-    --tile-filter: invert(0.84) hue-rotate(180deg) sepia(0.8) saturate(1.05) brightness(0.92) contrast(0.95);
-    --vignette: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .6) 100%);
-    --cluster: rgba(36, 26, 18, .96);
-    --attribution: rgba(36, 26, 18, .85);
-    --photo-filter: sepia(0.3) saturate(0.8) brightness(0.82);
-    --picker-filter: sepia(1) saturate(.8) brightness(.9);
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --flag-red: #d4705f;
+  --flag-blue: #a9bdd9;
+  --gold: #d0a04a;
+  --accent-hover: #c3d2e7;
+  --accent-soft: #3a342c;
+  --accent-border: #5c6b84;
+  --on-accent: #1a120b;
+  --button: #c99a4a; /* candle gold */
+  --button-hover: #d9ae63;
+  --red-soft: #4a2520;
+  --red-ink: #f0b9ad;
+  --text: #ead9b4;
+  --muted: #bda67c;
+  --border: #5c4729;
+  --surface: #241a12;
+  --surface-2: #30241a;
+  --field: #1a120b;
+  --danger: #d4705f;
+  --visited: #9ac78d;
+  --tier1: #cf5f50;
+  --tier2: #d0a04a;
+  --tier3: #8aa6d6;
+  --tier4: #a89b86;
+  --ink: 217 182 120;
+  --rule: 110 84 48;
+  --done-bg: #2c3522;
+  --done-border: #56683f;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .66 0 0 0 0 .4 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");
+  --worn-edge: inset 0 0 46px rgba(0, 0, 0, .55);
+  --shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .6);
+  --tricolour: linear-gradient(to bottom, #a3423a 0 33.34%, #3f5f8f 33.34% 66.67%, #d8c8a4 66.67%);
+  --kilim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M12 0 18 6 12 12 6 6Z' fill='%23cf5f50'/%3E%3Cpath d='M12 2.5 15.5 6 12 9.5 8.5 6Z' fill='%23241a12'/%3E%3Cpath d='M12 4 14 6 12 8 10 6Z' fill='%23a9bdd9'/%3E%3Cpath d='M0 5h4v2H0zM20 5h4v2h-4z' fill='%23a9bdd9'/%3E%3C/svg%3E");
+  --rhomb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 12 6 6 12 0 6Z' fill='%23cf5f50'/%3E%3Cpath d='M6 2.6 9.4 6 6 9.4 2.6 6Z' fill='%23241a12'/%3E%3Cpath d='M6 4 8 6 6 8 4 6Z' fill='%23a9bdd9'/%3E%3C/svg%3E");
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5' fill='none' stroke='%231a120b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23ead9b4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3 3 9' fill='none' stroke='%23ead9b4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --map-land: #17100a;
+  /* the old map at night: light and dark swapped, then warmed */
+  --tile-filter: invert(0.84) hue-rotate(180deg) sepia(0.8) saturate(1.05) brightness(0.92) contrast(0.95);
+  --vignette: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .6) 100%);
+  --cluster: rgba(36, 26, 18, .96);
+  --attribution: rgba(36, 26, 18, .85);
+  --photo-filter: sepia(0.3) saturate(0.8) brightness(0.82);
+  --picker-filter: sepia(1) saturate(.8) brightness(.9);
 }
 
 html, body, #root { height: 100%; margin: 0; }
@@ -229,8 +227,12 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 .dot { width: 8px; height: 8px; margin: 0 1px; border-radius: 1.5px; flex: none; transform: rotate(45deg); }
 .dot.tier1 { background: var(--tier1); } .dot.tier2 { background: var(--tier2); } .dot.tier3 { background: var(--tier3); } .dot.tier4 { background: var(--tier4); }
 
-.backup { border-top: 1px solid var(--border); padding: 8px 14px; }
-.backup-buttons { display: flex; gap: 14px; }
+.panel-foot { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-top: 1px solid var(--border); }
+.backup { flex: 1; min-width: 0; }
+.theme-switch button { display: inline-flex; padding: 4px 7px; }
+.theme-switch .icon { width: 16px; height: 16px; }
+.backup-buttons { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.backup-buttons .btn-link { white-space: nowrap; }
 .banner { background: var(--red-soft); color: var(--red-ink); padding: 6px 8px; border-radius: 6px; font-size: 12px; margin-bottom: 6px; }
 
 .trip-panel { padding: 10px 14px; overflow-y: auto; flex: 1; min-height: 0; }
@@ -641,3 +643,5 @@ input[type='date']::-webkit-calendar-picker-indicator { cursor: pointer; opacity
 }
 @starting-style { .wax-seal { opacity: 0; transform: rotate(-12deg) scale(1.35); } }
 @media (prefers-reduced-motion: reduce) { @starting-style { .wax-seal { transform: rotate(-12deg); } } }
+/* fingers need more room than a mouse */
+@media (pointer: coarse) { .theme-switch button { padding: 9px 11px; } .theme-switch .icon { width: 18px; height: 18px; } }

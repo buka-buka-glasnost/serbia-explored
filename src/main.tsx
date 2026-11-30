@@ -9,6 +9,10 @@ import '@fontsource/noto-sans/700.css';
 import '@fontsource/monomakh/400.css';
 import '@fontsource/source-serif-4/700.css';
 import { App } from './ui/App';
+import { applyTheme, subscribeTheme } from './ui/theme';
+
+applyTheme();
+subscribeTheme(() => undefined); // follow the device even while nothing else listens
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

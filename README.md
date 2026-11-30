@@ -19,7 +19,7 @@ Map tiles are the standard OpenStreetMap tiles, which is fine for personal or lo
 The look is Serbian: the flag's red, blue and white, Pirot kilim ornaments, headings in the medieval Serbian book hand, and fonts with Serbian letterforms (see *Visual design* in `docs/superpowers/specs/2026-10-26-serbia-explored-design.md`). Where things live:
 
 - Colours, fonts, the kilim motif, the paper grain and the ink frame: the tokens at the top of `src/ui/app.css`; the parchment surfaces, frames and map vignette are in its *Manuscript skin* section at the end. What is drawn on the map in code (markers, borders, the shade) has its colours in `src/map/mapTheme.ts`, for day and night, so change both together.
-- Night mode (the device's dark setting): the *Lamplight* block near the top of `src/ui/app.css`.
+- Day and night: the *Lamplight* block near the top of `src/ui/app.css` holds the night colours. `src/ui/theme.ts` decides which applies (the device's setting, or the choice made with the switch, kept in `localStorage`), and a small script in `index.html` sets it before the first paint.
 - Icons: `src/ui/Icon.tsx`, line icons drawn in the current text colour.
 - Rhomb markers on the map: `src/map/rhombMarker.ts`, a circle marker drawn as a rhomb.
 - Fonts, bundled from `@fontsource` in `src/main.tsx`: Monomakh for headings (poluustav, the book hand of medieval Serbian manuscripts, with the Serbian letters and full Latin), Noto Sans for text and Source Serif 4 for numbers.

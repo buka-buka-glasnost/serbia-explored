@@ -1,19 +1,9 @@
 import { useSyncExternalStore } from 'react';
+import { isDark, subscribeTheme } from '../ui/theme';
 
-const QUERY = '(prefers-color-scheme: dark)';
-
-// matchMedia is missing in some environments (e.g. jsdom): treat as light.
-const mql = () => (typeof window.matchMedia === 'function' ? window.matchMedia(QUERY) : null);
-
-function subscribe(cb: () => void): () => void {
-  const m = mql();
-  m?.addEventListener('change', cb);
-  return () => m?.removeEventListener('change', cb);
-}
-
-/** True while the device asks for dark colours; the map is drawn in code, so it cannot use the CSS tokens. */
+/** True at night; the map is drawn in code, so it cannot use the CSS tokens. */
 export function useDark(): boolean {
-  return useSyncExternalStore(subscribe, () => mql()?.matches ?? false, () => false);
+  return useSyncExternalStore(subscribeTheme, isDark);
 }
 
 /** What is drawn on the map, by day (ink on parchment) and by night (the same inks by lamplight). */

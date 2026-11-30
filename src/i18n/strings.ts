@@ -6,6 +6,10 @@ export const STRINGS = {
   retry: { sr: 'Покушај поново', en: 'Retry' },
   loading: { sr: 'Учитавање…', en: 'Loading…' },
   language: { sr: 'Језик', en: 'Language' },
+  theme: { sr: 'Дан или ноћ', en: 'Day or night' },
+  themeLight: { sr: 'Дан', en: 'Day' },
+  themeDark: { sr: 'Ноћ', en: 'Night' },
+  themeAuto: { sr: 'Исто као уређај', en: 'Same as the device' },
   appTitle: { sr: 'Истражи Србију', en: 'Serbia Explored' },
   visited: { sr: 'Посећено', en: 'Visited' },
   visitedOn: { sr: 'Посећено {date}', en: 'Visited on {date}' },
@@ -112,6 +116,11 @@ export const STRINGS = {
   welcomeList: {
     sr: 'Сва места су и у листи — на рачунару са леве стране, а на телефону додирните поље за претрагу на врху екрана. Претражујте по имену, филтрирајте по значају или по врсти (култура или природа) и кликните на место да отворите његову картицу.',
     en: 'Every place is also in the list — on the left on a computer; on a phone, tap the search field at the top of the screen. Search by name, filter by importance or by type (culture or nature), and click a place to open its card.',
+  },
+  welcomeThemeTitle: { sr: 'Дан и ноћ', en: 'Day and night' },
+  welcomeTheme: {
+    sr: 'Изглед прати подешавање вашег уређаја. На дну листе можете сами изабрати дан, ноћ уз свећу или исто као уређај.',
+    en: 'The look follows your device. At the bottom of the list you can choose day, night by candlelight, or the same as the device.',
   },
   welcomeReopen: {
     sr: 'Ову поруку увек можете поново отворити дугметом i на мапи.',

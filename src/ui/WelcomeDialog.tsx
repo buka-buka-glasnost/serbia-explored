@@ -13,6 +13,7 @@ const SECTIONS: { icon: IconName; title: StringKey; body: StringKey }[] = [
   { icon: 'check', title: 'welcomeVisitTitle', body: 'welcomeVisit' },
   { icon: 'route', title: 'welcomeTripTitle', body: 'welcomeTrip' },
   { icon: 'backup', title: 'welcomeDataTitle', body: 'welcomeData' },
+  { icon: 'candle', title: 'welcomeThemeTitle', body: 'welcomeTheme' },
 ];
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';

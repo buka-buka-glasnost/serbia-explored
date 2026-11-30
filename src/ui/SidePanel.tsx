@@ -8,6 +8,7 @@ import { Filters, SearchField } from './Filters';
 import { PlaceList } from './PlaceList';
 import { TripPanel } from './TripPanel';
 import { BackupControls } from './BackupControls';
+import { ThemeSwitch } from './ThemeSwitch';
 import { BrandMark } from './BrandMark';
 
 export type PanelTab = 'places' | 'trip';
@@ -71,7 +72,10 @@ export function SidePanel({ sheet, onClose, onPlaceChosen, closing = false }: {
       ) : (
         <TripPanel />
       )}
-      <BackupControls />
+      <div className="panel-foot">
+        <BackupControls />
+        <ThemeSwitch />
+      </div>
     </>
   );
 
