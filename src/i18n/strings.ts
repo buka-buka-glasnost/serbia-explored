@@ -109,8 +109,8 @@ export const STRINGS = {
   },
   welcomeDataTitle: { sr: 'Ваши подаци', en: 'Your data' },
   welcomeData: {
-    sr: 'Напредак се чува само у овом прегледачу. Повремено кликните „Извези податке“ да сачувате резервну копију.',
-    en: 'Your progress is saved only in this browser. Use “Export data” now and then to keep a backup.',
+    sr: 'Напредак се чува само у овом прегледачу. Повремено кликните „Извези податке“ да сачувате резервну копију. Апликација додата на почетни екран ајфона чува свој напредак, одвојено од Сафарија: пренесите га помоћу „Извези податке“ и „Увези податке“.',
+    en: 'Your progress is saved only in this browser. Use “Export data” now and then to keep a backup. On an iPhone, the app added to the home screen keeps its own progress, apart from Safari: move it with “Export data” and “Import data”.',
   },
   welcomeListTitle: { sr: 'Листа места', en: 'The list of places' },
   welcomeList: {

@@ -22,6 +22,7 @@ The look is Serbian: the flag's red, blue and white, Pirot kilim ornaments, head
 - Day and night: the *Lamplight* block near the top of `src/ui/app.css` holds the night colours. `src/ui/theme.ts` decides which applies (the device's setting, or the choice made with the switch, kept in `localStorage`), and a small script in `index.html` sets it before the first paint.
 - Icons: `src/ui/Icon.tsx`, line icons drawn in the current text colour.
 - Rhomb markers on the map: `src/map/rhombMarker.ts`, a circle marker drawn as a rhomb.
+- Icons, home-screen icon and share image: drawn by `design/render.py` into `public/` (run it by hand after changing the design; it needs Python with Pillow, and Edge or another Chromium browser). The install details are in `public/manifest.webmanifest`; the link preview is in `index.html`, with the site's full address, so change it there if the site moves.
 - Fonts, bundled from `@fontsource` in `src/main.tsx`: Monomakh for headings (poluustav, the book hand of medieval Serbian manuscripts, with the Serbian letters and full Latin), Noto Sans for text and Source Serif 4 for numbers.
 
 ## Refreshing the data
@@ -88,7 +89,7 @@ The file is validated when it is loaded: only the keys `places`, `added`, `remov
 
 ## Backups
 
-Visit progress lives only in your browser (IndexedDB). Clearing site data or switching browsers loses it, so use the Export button in the app regularly to download a backup file, and Import to restore it.
+Visit progress lives only in your browser (IndexedDB). Clearing site data or switching browsers loses it, so use the Export button in the app regularly to download a backup file, and Import to restore it. On an iPhone, the app added to the home screen has its own storage, apart from Safari, so move progress between the two with Export and Import.
 
 ## Deploy
 
