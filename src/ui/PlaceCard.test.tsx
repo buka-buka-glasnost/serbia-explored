@@ -15,7 +15,7 @@ describe('PlaceCard', () => {
   it('renders a bare place without crashing', () => {
     render(<PlaceCard place={makePlace('Q1', { nameEn: 'Bare place' })} />);
     expect(screen.getByText('Bare place')).toBeInTheDocument();
-    expect(screen.getByText('Information not available yet')).toBeInTheDocument();
+    expect(screen.getByText('No access information yet')).toBeInTheDocument();
   });
 
   it('shows the access label', () => {

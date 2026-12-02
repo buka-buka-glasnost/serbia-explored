@@ -132,7 +132,7 @@ Layout chosen: **list + map** on desktop (mockup "B v2"), collapsing to a map-fi
 
 ### Place card
 
-Photo, name, tier/designation badges, type and municipality, short description, access info (estimated from OpenStreetMap roads and marked with an asterisk; "information not available yet" where there is no estimate), links, and actions: **Mark as visited**, **Add to trip**.
+Photo, name, tier/designation badges, type and municipality, short description, access info (estimated from OpenStreetMap roads and marked with an asterisk; "no access information yet" where there is no estimate), links, and actions: **Mark as visited**, **Add to trip**.
 
 ### Marking visited
 

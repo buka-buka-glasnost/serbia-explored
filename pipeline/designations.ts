@@ -1,4 +1,4 @@
-import type { Designation, Tier } from '../src/shared/types';
+import type { Designation, Place, Tier } from '../src/shared/types';
 
 // Wikidata QID -> heritage designation (verified 2026-10-26).
 export const DESIGNATION_BY_QID: Record<string, Designation> = {
@@ -47,6 +47,15 @@ export const TIER_BY_DESIGNATION: Record<Designation, Tier> = {
   ramsar: 3,
   heritage_protected: 4,
   nature_other: 4,
+};
+
+/**
+ * Nature when every designation is a nature one. The UNESCO Tentative List holds both
+ * kinds, so it follows the place's other designations; alone, it counts as culture.
+ */
+export const kindFor = (ds: readonly Designation[]): Place['kind'] => {
+  const telling = ds.filter((d) => d !== 'unesco_tentative');
+  return telling.length > 0 && telling.every((d) => NATURE_DESIGNATIONS.has(d)) ? 'nature' : 'culture';
 };
 
 export const NATURE_DESIGNATIONS: ReadonlySet<Designation> = new Set<Designation>([

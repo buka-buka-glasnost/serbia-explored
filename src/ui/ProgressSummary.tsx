@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
 import { useApp } from '../state/store';
 import { t } from '../i18n/i18n';
-import { computeProgress } from '../logic/progress';
+import { computeProgress, percentLabel } from '../logic/progress';
 import { Icon } from './Icon';
 
 const TIERS = [1, 2, 3] as const;
 
-const pct = (visited: number, total: number) => (total === 0 ? 0 : Math.round((visited / total) * 100));
+// bar widths are exact, so one visit among hundreds still shows a sliver
+const pct = (visited: number, total: number) => (total === 0 ? 0 : (visited / total) * 100);
 
 export function ProgressSummary({ compact = false }: { compact?: boolean }) {
   const places = useApp((s) => s.places);
@@ -30,7 +31,7 @@ export function ProgressSummary({ compact = false }: { compact?: boolean }) {
         <div className="progress-overall">
           <span className="progress-count">{overall.visited}</span>
           <span className="progress-total">/ {overall.total} {t('visitedOf', lang)}</span>
-          <span className="progress-pct">{pct(overall.visited, overall.total)}%</span>
+          <span className="progress-pct">{percentLabel(overall.visited, overall.total)}</span>
         </div>
       )}
       {!compact && (

@@ -4,8 +4,25 @@ import {
   NATURE_CLASS_BY_QID,
   NATURE_DESIGNATIONS,
   TIER_BY_DESIGNATION,
+  kindFor,
   tierFor,
 } from './designations';
+
+describe('kindFor', () => {
+  it('is nature when every designation is a nature one', () => {
+    expect(kindFor(['national_park', 'ramsar'])).toBe('nature');
+    expect(kindFor(['heritage_great', 'nature_other'])).toBe('culture');
+    expect(kindFor(['heritage_great'])).toBe('culture');
+  });
+
+  it('lets the UNESCO Tentative List, which has both kinds, follow the other designations', () => {
+    // Đerdap National Park, Deliblato Sands, Đavolja Varoš
+    expect(kindFor(['unesco_tentative', 'ramsar', 'unesco_geopark', 'national_park'])).toBe('nature');
+    expect(kindFor(['unesco_tentative', 'nature_other'])).toBe('nature');
+    expect(kindFor(['unesco_tentative', 'heritage_exceptional'])).toBe('culture');
+    expect(kindFor(['unesco_tentative'])).toBe('culture');
+  });
+});
 
 describe('tierFor', () => {
   it('returns the minimum tier across designations', () => {

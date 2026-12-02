@@ -21,3 +21,11 @@ export function computeProgress(
   }
   return { overall, byTier };
 }
+
+/** "3%", but "<1%" for a first visit and "99%" until the last place, so the number always moves when you do. */
+export function percentLabel(visited: number, total: number): string {
+  if (total === 0 || visited === 0) return '0%';
+  const p = (visited / total) * 100;
+  if (p < 1) return '<1%';
+  return `${visited < total ? Math.min(99, Math.round(p)) : 100}%`;
+}

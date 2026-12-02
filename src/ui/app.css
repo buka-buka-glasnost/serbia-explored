@@ -194,7 +194,7 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 
 .area-picker { padding: 10px 14px 0; display: flex; flex-direction: column; gap: 6px; }
 .area-row { display: flex; gap: 4px; }
-.area-row input { flex: 1; min-width: 0; }
+.area-row input { flex: 1; min-width: 0; text-overflow: ellipsis; }
 .area-clear, .area-pick { padding: 4px 9px; }
 .area-pick, .area-clear { display: inline-flex; align-items: center; }
 .area-pick .icon, .area-clear .icon { width: 16px; height: 16px; }
@@ -211,6 +211,8 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 .chip[aria-pressed='true'] { background: var(--accent-soft); border-color: var(--accent-border); color: var(--text); }
 
 .side-panel > .place-list, .sheet-body > .place-list { flex: 1 1 auto; min-height: 180px; overflow-y: auto; }
+/* a laptop window (about 650 px inside the browser) keeps the export buttons and the day/night switch in view */
+@media (max-height: 720px) { .side-panel:not(.sheet) > .place-list { min-height: 110px; } }
 .place-list.empty { padding: 12px 14px; color: var(--muted); }
 .place-row { display: flex; align-items: center; gap: 10px; width: 100%; height: 52px; box-sizing: border-box; padding: 0 14px; border: 0; border-bottom: 1px solid var(--surface-2); background: var(--surface); color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .place-row:active { background: var(--surface-2); }

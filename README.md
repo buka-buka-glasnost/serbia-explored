@@ -71,7 +71,7 @@ Manual corrections live in `data/overrides.json` and are applied on every `npm r
 ```
 
 - `places`: patch an existing place by id (Wikidata QID). Any subset of its fields can be given, e.g. `access` (`"door"`, `"rough"`, `"hike_boat"` or `null`), `nameSr` (Cyrillic), `lat`/`lon`, `kind` (`"culture"` or `"nature"`), `tier` (1-4), `designations`, `districtId`/`municipalityId` (such as `"m-uzice"`), `inKosovo`.
-- `added`: manual places. Only `id`, `nameSr`, `lat`, `lon` and `designations` (at least one) are required; `tier` and `kind` are derived from the designations, `districtId`/`municipalityId`/`inKosovo` from the coordinates, and `access` defaults to `null`. Any other place field may be given and is kept as is. Ids should look like `x-<slug>` (a convention, not enforced) and must not collide with an existing id.
+- `added`: manual places. Only `id`, `nameSr`, `lat`, `lon` and `designations` (at least one) are required; `tier` and `kind` are derived from the designations (`kind` is nature when every designation is a nature one; the UNESCO Tentative List, which holds both kinds, follows the others), `districtId`/`municipalityId`/`inKosovo` from the coordinates, and `access` defaults to `null`. Any other place field may be given and is kept as is. Ids should look like `x-<slug>` (a convention, not enforced) and must not collide with an existing id.
 - `removed`: ids to drop. `_removedNotes` maps a removed id to the reason, and `_overrideNotes` a patched id to the reason for its patch (documentation only; each note must refer to an id that is removed or patched).
 - `partOfNames`: display names for World Heritage composites whose Wikidata labels are missing.
 

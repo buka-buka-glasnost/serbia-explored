@@ -34,6 +34,12 @@ describe('tidySpacing', () => {
     expect(tidySpacing('( 1196 ) и ( нешто)')).toBe('(1196) и (нешто)');
   });
 
+  it('closes a Serbian quotation with its own mark', () => {
+    expect(tidySpacing('црква „Намастир" у Ботошу')).toBe('црква „Намастир“ у Ботошу');
+    expect(tidySpacing('„један“ и „два"')).toBe('„један“ и „два“');
+    expect(tidySpacing('a "plain" quote')).toBe('a "plain" quote');
+  });
+
   it('keeps paragraph breaks but trims around them', () => {
     expect(tidySpacing('Први .  \n  Други.')).toBe('Први.\nДруги.');
   });

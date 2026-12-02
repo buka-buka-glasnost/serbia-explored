@@ -2,15 +2,21 @@
   "places": {
     "Q2944007": {
       "nameSr": "Рајачке пимнице",
-      "nameEn": "Rajac wine cellars"
+      "nameEn": "Rajac wine cellars",
+      "typeSr": "винарски подруми",
+      "typeEn": "wine cellars"
     },
     "Q2944010": {
       "nameSr": "Рогљевачке пимнице",
-      "nameEn": "Rogljevo wine cellars"
+      "nameEn": "Rogljevo wine cellars",
+      "typeSr": "винарски подруми",
+      "typeEn": "wine cellars"
     },
     "Q2944012": {
       "nameSr": "Штубичке пимнице",
-      "nameEn": "Štubik wine cellars"
+      "nameEn": "Štubik wine cellars",
+      "typeSr": "винарски подруми",
+      "typeEn": "wine cellars"
     },
     "Q2400183": {
       "nameSr": "Седиште Главног народноослободилачког одбора за Србију",
@@ -137,6 +143,26 @@
       ],
       "nameEn": "Ljubić memorial complex",
       "descEn": "The memorial complex on Ljubić hill near Čačak commemorates the Battle of Ljubić in 1815, the largest engagement of the Second Serbian Uprising. The monument was put up in 1938 and is dedicated to the fighters and events of Serbia’s wars of liberation in the 19th and 20th centuries."
+    },
+    "Q904128": {
+      "typeSr": "археолошко налазиште",
+      "typeEn": "archaeological site"
+    },
+    "Q849517": {
+      "typeSr": "манастир",
+      "typeEn": "monastery"
+    },
+    "Q969047": {
+      "typeSr": "манастир",
+      "typeEn": "monastery"
+    },
+    "Q890652": {
+      "typeSr": "црква",
+      "typeEn": "church"
+    },
+    "Q85787055": {
+      "typeSr": "резерват биосфере",
+      "typeEn": "biosphere reserve"
     }
   },
   "added": [],
@@ -198,7 +224,15 @@
     "Q3485398": "Wikidata has several coordinates; pinned to the one used before, the smallest-value pick would move it 2.2 km",
     "Q12757663": "Wikidata has several coordinates; pinned to the one used before, the smallest-value pick would move it 1.3 km",
     "Q25460627": "Wikidata coordinates are rounded to 0.01° and put it in a lake; pinned to the museum (Svetozara Markovića 21) as mapped in OpenStreetMap",
-    "Q16086292": "The battle site is protected as of exceptional importance, but Wikidata puts that on the battle item (Q12747919, removed); this memorial on the site carries it instead"
+    "Q16086292": "The battle site is protected as of exceptional importance, but Wikidata puts that on the battle item (Q12747919, removed); this memorial on the site carries it instead",
+    "Q904128": "type set by hand: the Wikidata one was misleading",
+    "Q849517": "type set by hand: the Wikidata one was misleading",
+    "Q969047": "type set by hand: the Wikidata one was misleading",
+    "Q890652": "type set by hand: the Wikidata one was misleading",
+    "Q2944007": "type set by hand: the Wikidata one was misleading",
+    "Q2944010": "type set by hand: the Wikidata one was misleading",
+    "Q2944012": "type set by hand: the Wikidata one was misleading",
+    "Q85787055": "type set by hand: the Wikidata one was misleading"
   },
   "partOfNames": {
     "Q10913999": {

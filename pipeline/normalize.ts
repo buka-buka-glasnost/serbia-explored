@@ -88,6 +88,12 @@ function pickType(types: Collected['types']): { sr?: string; en?: string } {
   return labelled[0]?.[1] ?? {};
 }
 
+/** A Serbian type is a common noun ("манастир · Краљево"), so it starts in lower case, unless it opens with an abbreviation. */
+function typeLabel(label: string): string {
+  const s = cleanText(label);
+  return /^\p{Lu}\p{Ll}/u.test(s) ? s[0].toLocaleLowerCase('sr') + s.slice(1) : s;
+}
+
 /** Largest distance in km between any two of the coordinates (haversine). */
 export function coordSpreadKm(coords: LatLon[]): number {
   const rad = Math.PI / 180;
@@ -153,8 +159,8 @@ export function groupRows(
       if (v !== undefined) p[key] = cleanText(v);
     }
     const type = pickType(c.types);
-    if (type.sr !== undefined) p.typeSr = cleanText(type.sr);
-    if (type.en !== undefined) p.typeEn = cleanText(type.en);
+    if (type.sr !== undefined) p.typeSr = typeLabel(type.sr);
+    if (type.en !== undefined) p.typeEn = cleanText(type.en); // English capitalises "Eastern Orthodox", "Catholic"
     const coord = smallest(c.coords);
     if (coord) {
       const [lat, lon] = coord.split(',').map(Number);

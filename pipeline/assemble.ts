@@ -1,7 +1,7 @@
 import type { Access, AreaFC, Designation, Photo, Place } from '../src/shared/types';
 import { hasCyrillic } from '../src/shared/translit';
 import { isInKosovo, makeAssigner } from './areas';
-import { NATURE_DESIGNATIONS, tierFor } from './designations';
+import { NATURE_DESIGNATIONS, kindFor, tierFor } from './designations';
 import { trimExtract } from './enrich';
 import type { RawPlace } from './normalize';
 import { applyOverrides, type Overrides } from './overrides';
@@ -99,7 +99,7 @@ export function assemblePlaces(input: AssembleInput): { places: Place[]; dropped
       nameSq: inKosovo ? r.nameSq : undefined,
       typeSr: r.typeSr,
       typeEn: r.typeEn,
-      kind: allNature ? 'nature' : 'culture',
+      kind: kindFor(designations),
       tier: tierFor(designations),
       designations,
       partOf: whsParent ? partOfFor(whsParent, overrides) : undefined,

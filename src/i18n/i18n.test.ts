@@ -91,7 +91,7 @@ describe('i18n', () => {
     expect(STRINGS.accessDoor.en).toBe('Drive to the door');
     expect(STRINGS.accessRough.en).toBe('Rough road');
     expect(STRINGS.accessHikeBoat.en).toBe('Hike / boat only');
-    expect(STRINGS.accessUnknown.en).toBe('Information not available yet');
+    expect(STRINGS.accessUnknown.en).toBe('No access information yet');
   });
   it('includes the keys other tasks rely on', () => {
     const keys = ['tripFull', 'alreadyInTrip', 'storageError', 'storageUnavailableBanner', 'tooManyPhotos', 'loadError', 'retry', 'kosovoInfo', 'visited', 'cancel', 'language',

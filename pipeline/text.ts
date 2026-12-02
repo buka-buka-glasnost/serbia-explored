@@ -66,7 +66,7 @@ export function fixMixedScript(text: string): string {
   });
 }
 
-/** Removes spaces before punctuation and inside brackets, collapses runs of spaces, keeps paragraph breaks. */
+/** Removes spaces before punctuation and inside brackets, collapses runs of spaces, closes „quotes“ left open with ", keeps paragraph breaks. */
 export function tidySpacing(text: string): string {
   return text
     .split('\n')
@@ -75,6 +75,7 @@ export function tidySpacing(text: string): string {
         .replace(/[ \t ]+/g, ' ')
         .replace(/ +([.,;:!?)\]])/g, '$1')
         .replace(/([([]) +/g, '$1')
+        .replace(/„([^“”"]*)"/g, '„$1“') // each line on its own, so a quote never spans lines
         .trim(),
     )
     .filter((line) => line !== '')

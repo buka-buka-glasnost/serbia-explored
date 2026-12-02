@@ -70,6 +70,14 @@ describe('groupRows', () => {
     expect(p.nameSrLatn).toBe('Caričin Grad');
   });
 
+  it('writes a Serbian type in lower case, and leaves English capitals alone', () => {
+    const pick = (typeSr: string, typeEn: string) =>
+      groupRows([{ item: 'Q1', code: 'Q9259', type: 'Q5', typeSr, typeEn }], () => 'unesco_whs')[0];
+    expect(pick('Остава', 'Catholic church building')).toMatchObject({ typeSr: 'остава', typeEn: 'Catholic church building' });
+    // an abbreviation keeps its capitals
+    expect(pick('УНЕСКО добро', 'UNESCO site')).toMatchObject({ typeSr: 'УНЕСКО добро', typeEn: 'UNESCO site' });
+  });
+
   it('prefers a type with both labels, then sr only, then en only, and never mixes two types', () => {
     const rows = (types: SparqlRow[]): SparqlRow[] => types.map((t) => ({ item: 'Q1', code: 'Q9259', ...t }));
     const pick = (types: SparqlRow[]) => {

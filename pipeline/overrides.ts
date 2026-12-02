@@ -1,6 +1,6 @@
-import type { Designation, Place } from '../src/shared/types';
+import type { Place } from '../src/shared/types';
 import { isInKosovo, type AreaAssignment } from './areas';
-import { NATURE_DESIGNATIONS, TIER_BY_DESIGNATION, tierFor } from './designations';
+import { TIER_BY_DESIGNATION, kindFor, tierFor } from './designations';
 
 export type PlacePatch = Partial<Omit<Place, 'id'>>;
 
@@ -145,9 +145,6 @@ export interface OverrideContext {
   /** Albanian name from Wikidata, used when a moved place ends up in Kosovo. */
   nameSqFor?: (id: string) => string | undefined;
 }
-
-const kindFor = (ds: Designation[]): Place['kind'] =>
-  ds.every((d) => NATURE_DESIGNATIONS.has(d)) ? 'nature' : 'culture';
 
 /** Re-derive what a patch invalidates: tier/kind from designations, area/inKosovo from lat/lon. */
 function rederive(p: Place, patch: PlacePatch, ctx: OverrideContext | undefined): Place {
