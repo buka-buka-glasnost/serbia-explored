@@ -118,7 +118,11 @@ html, body, #root { height: 100%; margin: 0; }
 body { font: 14px/1.45 var(--font-body); color: var(--text); background: var(--surface); }
 .icon { flex: none; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
 a { color: var(--accent); }
-button { -webkit-tap-highlight-color: transparent; }
+/* no grey-blue flash on tap (links, labels, list rows too); controls give their own :active feedback */
+html { -webkit-tap-highlight-color: transparent; }
+/* a long press on a control does not select its label, as in a native app; content text stays selectable */
+/* (not on labels: one wraps the note box, and older iPhones then refuse typing in it) */
+button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* no double-tap zoom on controls: a tap acts at once */
 button, a, input, select, label { touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -404,7 +408,7 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
   .welcome-close:hover { background: var(--surface-2); color: var(--text); }
   .info-button:hover { background: var(--surface-2); }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
   .welcome-layer { align-items: flex-end; padding: 0; }
   .welcome { width: 100%; max-height: 88dvh; border-radius: 16px 16px 0 0; }
   @starting-style { .welcome { opacity: 1; transform: translateY(100%); } }
@@ -426,9 +430,9 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
 .toast[data-state='closing'] { opacity: 0; transform: translate(-50%, 8px); transition-duration: 150ms; }
 .toast-error { background: var(--danger); }
 
-/* ---------- Phone layout (below 768 px) ---------- */
+/* ---------- Phone layout (below 768 px, or a phone held sideways; keep in step with src/ui/useIsNarrow.ts) ---------- */
 .top-bar, .sheet-handle { display: none; }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
   html, body, #root { height: 100vh; height: 100dvh; }
   /* the page itself never scrolls: no pull-to-refresh reload from the top of a list */
   html, body { overscroll-behavior: none; }
@@ -494,6 +498,8 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
   }
   .sheet-back svg { width: 22px; height: 22px; }
   .sheet-back:active { background: var(--surface-2); }
+  /* searching: the keyboard takes half the screen, so the results come straight under the field */
+  .side-panel.sheet[data-searching] .sheet-body > :is(.panel-header, .progress, .tabs, .area-picker, .panel-foot) { display: none; }
   .sheet-body {
     flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto;
     transition: opacity 240ms ease, transform 320ms var(--ease-drawer);
@@ -576,7 +582,7 @@ button:disabled, button:disabled:active { opacity: .5; cursor: default; transfor
   content: ''; position: absolute; inset: 0; z-index: 450; pointer-events: none;
   background: var(--vignette);
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
   .top-bar-pill, .top-bar-chip, .top-bar .progress.compact, .sheet-field { border-radius: 3px; border-color: rgb(var(--ink) / .4); box-shadow: var(--worn-edge), 0 3px 10px rgba(42, 25, 10, .3); }
   .place-card.bottom-sheet { border-radius: 3px 3px 0 0; }
   .welcome { border-radius: 3px 3px 0 0; }
@@ -647,3 +653,10 @@ input[type='date']::-webkit-calendar-picker-indicator { cursor: pointer; opacity
 @media (prefers-reduced-motion: reduce) { @starting-style { .wax-seal { transform: rotate(-12deg); } } }
 /* fingers need more room than a mouse */
 @media (pointer: coarse) { .theme-switch button { padding: 9px 11px; } .theme-switch .icon { width: 18px; height: 18px; } }
+/* the smallest phones (320 px): the Trip button keeps its icon and count, so the search field keeps room for its words */
+@media (max-width: 359px) { .trip-launcher > span:not(.badge-count) { display: none; } }
+/* a phone held sideways: the card is short, so it gets more of the height, a reading width, and a strip of photo */
+@media (max-height: 500px) and (pointer: coarse) {
+  .place-card.bottom-sheet { max-height: 88dvh; width: min(600px, 100%); margin: 0 auto; }
+  .place-card.bottom-sheet .card-photo { aspect-ratio: auto; height: 110px; }
+}

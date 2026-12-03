@@ -20,6 +20,8 @@ export interface SheetOptions {
   focus: 'search' | 'back';
   /** Gap between the top bar's search field and the right edge: the sheet's field grows from there. */
   fromRight: number;
+  /** Opened by the app, not a tap or key (an area picked on the map): take focus without a focus ring. */
+  quiet?: boolean;
 }
 
 /**
@@ -33,13 +35,16 @@ export function SidePanel({ sheet, onClose, onPlaceChosen, closing = false }: {
   const lang = useApp((s) => s.settings.lang);
   // stops of places no longer in the data do not count
   const tripCount = useApp((s) => s.trip.stopIds.filter((id) => s.placesById.has(id)).length);
+  // On a phone the keyboard covers half the screen: while searching, results go right under the field.
+  const searching = useApp((s) => s.query.trim() !== '');
   const [tab, setTab] = useState<PanelTab>(sheet?.tab ?? 'places');
   const backButton = useRef<HTMLButtonElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   // An opened sheet takes focus on its search box or its back button.
   useEffect(() => {
     if (!sheet || closing) return;
-    (sheet.focus === 'search' ? searchInput : backButton).current?.focus({ preventScroll: true });
+    // focusVisible is not in every TypeScript DOM lib yet; browsers without it ignore it
+    (sheet.focus === 'search' ? searchInput : backButton).current?.focus({ preventScroll: true, focusVisible: !sheet.quiet } as FocusOptions);
   }, [closing]);
 
   const header = (
@@ -91,6 +96,7 @@ export function SidePanel({ sheet, onClose, onPlaceChosen, closing = false }: {
     <aside
       className="side-panel sheet"
       data-state={closing ? 'closing' : 'open'}
+      data-searching={(searching && tab === 'places') || undefined}
       aria-hidden={closing || undefined}
       inert={closing || undefined}
       style={{ '--from-right': `${sheet.fromRight}px` } as CSSProperties}

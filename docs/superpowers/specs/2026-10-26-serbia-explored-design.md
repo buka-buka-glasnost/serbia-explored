@@ -130,6 +130,14 @@ Layout chosen: **list + map** on desktop (mockup "B v2"), collapsing to a map-fi
 - **Top-right of map:** Show Kosovo switch with hover note.
 - **Bottom-right of map:** place card for the selected place.
 
+### Phone layout
+
+Below 768 px wide, or on a phone held sideways (a touch screen under 500 px tall), the map fills the screen under a top bar: a search field, a Trip button and the visit count. *(Checked on phone-sized screens 2026-12-03.)*
+
+- **The list** opens as a full-screen sheet from the search field. While there is text in the search, the title, progress, tabs and area picker step aside, so the results sit right under the field, above the keyboard.
+- **The place card** is a bottom sheet that can be dragged down to close. Held sideways, it is narrower and taller, with a short strip of photo.
+- **Picking an area on the map** closes the list; once the map has flown to the chosen area, the list comes back with its places.
+
 ### Place card
 
 Photo, name, tier/designation badges, type and municipality, short description, access info (estimated from OpenStreetMap roads and marked with an asterisk; "no access information yet" where there is no estimate), links, and actions: **Mark as visited**, **Add to trip**.

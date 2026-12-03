@@ -72,6 +72,23 @@ export function App() {
   useEffect(() => {
     if (picking) setSheet(null);
   }, [picking]);
+  // On a phone, an area picked on the map brings the list back with its places, once the map has
+  // flown there (AreaLayer: 0.7 s), unless something else was chosen meanwhile. Cancel does not.
+  const areaId = useApp((s) => s.areaId);
+  const areaBeforePick = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (picking) {
+      areaBeforePick.current = areaId;
+      return;
+    }
+    const before = areaBeforePick.current;
+    areaBeforePick.current = undefined;
+    if (before === undefined || !narrow || !areaId || areaId === before) return;
+    const timer = setTimeout(() => {
+      if (!useApp.getState().selectedId) openSheet('places', 'back', searchLauncher.current, true);
+    }, 900);
+    return () => clearTimeout(timer);
+  }, [picking, areaId]);
   // Once the sheet is gone (the top bar is no longer inert), Cancel takes focus.
   useEffect(() => {
     if (picking && !sheetShown) focusQuietly(cancelPick.current);
@@ -93,7 +110,7 @@ export function App() {
   }, [sheetOpen]);
 
   /** Opens the phone sheet; its search field grows out of the top bar's, so measure where that one ends. */
-  const openSheet = (tab: PanelTab, focus: SheetOptions['focus'], from: HTMLButtonElement | null) => {
+  const openSheet = (tab: PanelTab, focus: SheetOptions['focus'], from: HTMLButtonElement | null, quiet = false) => {
     sheetOpener.current = from;
     const bar = topBar.current;
     const field = searchLauncher.current;
@@ -102,7 +119,7 @@ export function App() {
       const inner = bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight || '0');
       fromRight = Math.max(0, inner - field.getBoundingClientRect().right);
     }
-    setSheet({ tab, focus, fromRight });
+    setSheet({ tab, focus, fromRight, quiet });
   };
 
   // Card focus: opened from the list, focus its heading; closed, return focus to the

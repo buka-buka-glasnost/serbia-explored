@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { NARROW_QUERY } from './useIsNarrow';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -14,7 +15,7 @@ const initial = useApp.getState();
 
 function mockMatchMedia(narrow: boolean) {
   window.matchMedia = ((query: string) => ({
-    matches: narrow && query === '(max-width: 767px)',
+    matches: narrow && query === NARROW_QUERY,
     media: query,
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
@@ -101,6 +102,18 @@ describe('App top bar on a phone', () => {
     expect(screen.getByRole('button', { name: /Alpha/ })).toBeInTheDocument();
   });
 
+  it('while searching, the phone sheet marks itself so results can sit right under the search field', async () => {
+    mockMatchMedia(true);
+    const { container } = render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: 'Search places…' }));
+    const sheet = container.querySelector('.side-panel.sheet')!;
+    expect(sheet).not.toHaveAttribute('data-searching');
+    await userEvent.type(screen.getByRole('searchbox'), 'Al');
+    expect(sheet).toHaveAttribute('data-searching');
+    await userEvent.clear(screen.getByRole('searchbox'));
+    expect(sheet).not.toHaveAttribute('data-searching');
+  });
+
   it('shows the current search in the top bar', () => {
     mockMatchMedia(true);
     useApp.setState({ query: 'Studenica' });
@@ -110,6 +123,27 @@ describe('App top bar on a phone', () => {
 });
 
 describe('App picking on a phone', () => {
+  it('brings the list back for a picked area once the map has flown there, but not after Cancel', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      mockMatchMedia(true);
+      render(<App />);
+      act(() => useApp.getState().setPicking(true));
+      act(() => useApp.getState().setPicking(false)); // cancelled
+      act(() => vi.advanceTimersByTime(2000));
+      expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+
+      act(() => useApp.getState().setPicking(true));
+      act(() => useApp.getState().setArea('m-a')); // a tap on the map chose an area
+      expect(screen.queryByRole('complementary')).not.toBeInTheDocument(); // the map flies there first
+      act(() => vi.advanceTimersByTime(1000));
+      expect(screen.getByRole('complementary')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Places', pressed: true })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('closes the sheet when picking starts and shows the hint with Cancel in the top bar', async () => {
     mockMatchMedia(true);
     render(<App />);

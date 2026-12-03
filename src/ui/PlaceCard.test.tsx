@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NARROW_QUERY } from './useIsNarrow';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useApp } from '../state/store';
@@ -101,7 +102,7 @@ describe('PlaceCard', () => {
   describe('bottom sheet drag-dismiss', () => {
     const phone = (reduced: boolean) => {
       window.matchMedia = ((q: string) => ({
-        matches: q === '(max-width: 767px)' || (reduced && q === '(prefers-reduced-motion: reduce)'),
+        matches: q === NARROW_QUERY || (reduced && q === '(prefers-reduced-motion: reduce)'),
         media: q, addEventListener: () => undefined, removeEventListener: () => undefined,
       })) as unknown as typeof window.matchMedia;
     };
