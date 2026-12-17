@@ -96,6 +96,35 @@ describe('groupRows', () => {
     expect(pick([{ type: 'Q50', typeEn: 'fifty' }, enOnly, none])).toEqual([undefined, 'five']);
   });
 
+  it('prefers the class that names the thing over a broad class or a protection status', () => {
+    const pick = (types: SparqlRow[]) => {
+      const [p] = groupRows(types.map((t) => ({ item: 'Q1', code: 'Q9259', ...t })), classifyHeritage);
+      return p.typeEn;
+    };
+    const heritageSite = { type: 'Q358', typeSr: 'споменик културе', typeEn: 'heritage site' };
+    const building = { type: 'Q41176', typeSr: 'зграда', typeEn: 'building' };
+    const monastery = { type: 'Q44613', typeSr: 'манастир', typeEn: 'monastery' };
+    const cave = { type: 'Q35509', typeSr: 'пећина', typeEn: 'cave' };
+    const naturalMonument = { type: 'Q23790', typeSr: 'споменик природе', typeEn: 'natural monument' };
+    const oak = { type: 'Q12004', typeSr: 'храст', typeEn: 'Quercus' };
+    expect(pick([heritageSite, monastery])).toBe('monastery');
+    expect(pick([heritageSite, building])).toBe('building');
+    expect(pick([naturalMonument, cave])).toBe('cave');
+    expect(pick([oak, naturalMonument])).toBe('natural monument');
+    // a status class is still better than nothing
+    expect(pick([heritageSite])).toBe('heritage site');
+    // a missing Serbian label still matters more than being specific
+    expect(pick([heritageSite, { type: 'Q999999', typeEn: 'gazebo' }])).toBe('heritage site');
+  });
+
+  it('fills in a Serbian label Wikidata lacks for a specific class', () => {
+    const [p] = groupRows([
+      { item: 'Q1', code: 'Q9259', type: 'Q358', typeSr: 'споменик културе', typeEn: 'heritage site' },
+      { item: 'Q1', code: 'Q9259', type: 'Q1785071', typeEn: 'fort' },
+    ], classifyHeritage);
+    expect(p).toMatchObject({ typeSr: 'утврђење', typeEn: 'fort' });
+  });
+
   it('records how far apart several coordinates are', () => {
     const [p] = groupRows([
       { item: 'Q1', code: 'Q9259', coord: 'Point(20 44)' },

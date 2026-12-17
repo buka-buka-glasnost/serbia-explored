@@ -1,5 +1,6 @@
 import type { Designation, LatLon } from '../src/shared/types';
 import { TIER_BY_DESIGNATION } from './designations';
+import { SR_LABEL, typeRank } from './typeRank';
 import type { SparqlRow } from './sparql';
 import { cleanText } from './text';
 
@@ -78,13 +79,18 @@ const labelRank = (t: { sr?: string; en?: string }) => (t.sr && t.en ? 0 : t.sr 
 
 /**
  * The type shown for a place: among its P31 classes with an sr or en label, the best labelled
- * (both, then sr only, then en only), ties broken by the lowest numeric QID. Both labels come
+ * (both, then sr only, then en only), then the most specific (typeRank: "monastery" before
+ * "building" before "heritage site"), ties broken by the lowest numeric QID. Both labels come
  * from that one class, so typeSr and typeEn always describe the same thing.
  */
 function pickType(types: Collected['types']): { sr?: string; en?: string } {
-  const labelled = [...types.entries()].filter(([, t]) => t.sr || t.en);
+  const labelled = [...types.entries()]
+    .map(([q, t]): [string, { sr?: string; en?: string }] =>
+      [q, SR_LABEL[q] ? { ...t, sr: SR_LABEL[q] } : t])
+    .filter(([, t]) => t.sr || t.en);
   labelled.sort(([a, ta], [b, tb]) =>
-    labelRank(ta) - labelRank(tb) || qidNumber(a) - qidNumber(b) || (a < b ? -1 : a > b ? 1 : 0));
+    labelRank(ta) - labelRank(tb) || typeRank(a) - typeRank(b) ||
+    qidNumber(a) - qidNumber(b) || (a < b ? -1 : a > b ? 1 : 0));
   return labelled[0]?.[1] ?? {};
 }
 

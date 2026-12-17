@@ -75,6 +75,10 @@ Manual corrections live in `data/overrides.json` and are applied on every `npm r
 - `removed`: ids to drop. `_removedNotes` maps a removed id to the reason, and `_overrideNotes` a patched id to the reason for its patch (documentation only; each note must refer to an id that is removed or patched).
 - `partOfNames`: display names for World Heritage composites whose Wikidata labels are missing.
 
+### Place types
+
+The type under a place's name ("манастир", "cave") comes from its Wikidata classes (P31). When there are several, `pipeline/typeRank.ts` prefers the one that says what the place is: a specific class such as monastery or war memorial, then a broad one such as building or natural monument, then a protection status such as heritage site or cultural property; classes that describe no place at all (a tree species, an organisation) come last. A class with both a Serbian and an English label always beats one missing a label. The same file gives Serbian labels to specific classes Wikidata has none for, and replaces a few misleading ones. When the result is still wrong, set `typeSr` and `typeEn` in `places`.
+
 ### Access estimates
 
 `npm run data` estimates `access` for each place from OpenStreetMap roads within 300 m: a paved road within 150 m means "drive to the door", a closer gravel/dirt road or track means "rough road", nothing drivable means "hike / boat only". Large areas (national parks, biosphere reserves, the geopark, Ramsar sites) get no estimate. Estimates are marked `"accessEstimated": true` and the app shows them with an asterisk. Setting `access` in `places` replaces the estimate and removes the asterisk. Manual places in `added` are never estimated: they keep the `access` they set (`null` if none). If Overpass returns no roads at all for a whole batch of points, each point is queried alone before anything is cached, since an empty batch more likely means a server problem.

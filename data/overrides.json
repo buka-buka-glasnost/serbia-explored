@@ -142,7 +142,9 @@
         "heritage_exceptional"
       ],
       "nameEn": "Ljubić memorial complex",
-      "descEn": "The memorial complex on Ljubić hill near Čačak commemorates the Battle of Ljubić in 1815, the largest engagement of the Second Serbian Uprising. The monument was put up in 1938 and is dedicated to the fighters and events of Serbia’s wars of liberation in the 19th and 20th centuries."
+      "descEn": "The memorial complex on Ljubić hill near Čačak commemorates the Battle of Ljubić in 1815, the largest engagement of the Second Serbian Uprising. The monument was put up in 1938 and is dedicated to the fighters and events of Serbia’s wars of liberation in the 19th and 20th centuries.",
+      "typeSr": "меморијални комплекс",
+      "typeEn": "memorial complex"
     },
     "Q904128": {
       "typeSr": "археолошко налазиште",
@@ -163,6 +165,94 @@
     "Q85787055": {
       "typeSr": "резерват биосфере",
       "typeEn": "biosphere reserve"
+    },
+    "Q2944006": {
+      "typeSr": "винарски подрум",
+      "typeEn": "wine cellar"
+    },
+    "Q16083635": {
+      "typeSr": "бојиште",
+      "typeEn": "battlefield"
+    },
+    "Q3519399": {
+      "typeSr": "чаршија",
+      "typeEn": "čaršija"
+    },
+    "Q122677713": {
+      "typeSr": "резерват природе",
+      "typeEn": "nature reserve"
+    },
+    "Q97190942": {
+      "typeSr": "логор",
+      "typeEn": "concentration camp"
+    },
+    "Q513756": {
+      "typeSr": "џамија",
+      "typeEn": "mosque"
+    },
+    "Q3320374": {
+      "typeSr": "манастир",
+      "typeEn": "monastery"
+    },
+    "Q16086398": {
+      "typeSr": "манастир",
+      "typeEn": "monastery"
+    },
+    "Q3320221": {
+      "typeSr": "манастир",
+      "typeEn": "monastery"
+    },
+    "Q3582236": {
+      "typeSr": "црква брвнара",
+      "typeEn": "log church"
+    },
+    "Q16088394": {
+      "typeSr": "црква брвнара",
+      "typeEn": "log church"
+    },
+    "Q3581603": {
+      "typeSr": "црква брвнара",
+      "typeEn": "log church"
+    },
+    "Q12759415": {
+      "typeSr": "меморијални комплекс",
+      "typeEn": "memorial complex"
+    },
+    "Q12758181": {
+      "typeSr": "гробница",
+      "typeEn": "tomb"
+    },
+    "Q20434876": {
+      "typeSr": "родна кућа",
+      "typeEn": "birth house"
+    },
+    "Q108211590": {
+      "typeSr": "споменик",
+      "typeEn": "monument"
+    },
+    "Q108211346": {
+      "typeSr": "каструм",
+      "typeEn": "castrum"
+    },
+    "Q108211474": {
+      "typeSr": "тврђава",
+      "typeEn": "fortress"
+    },
+    "Q108211466": {
+      "typeSr": "винарски подруми",
+      "typeEn": "wine cellars"
+    },
+    "Q108211468": {
+      "typeSr": "винарски подруми",
+      "typeEn": "wine cellars"
+    },
+    "Q108211570": {
+      "typeSr": "индустријски комплекс",
+      "typeEn": "industrial complex"
+    },
+    "Q11193950": {
+      "typeSr": "градска кућа",
+      "typeEn": "city hall"
     }
   },
   "added": [],
@@ -232,7 +322,29 @@
     "Q2944007": "type set by hand: the Wikidata one was misleading",
     "Q2944010": "type set by hand: the Wikidata one was misleading",
     "Q2944012": "type set by hand: the Wikidata one was misleading",
-    "Q85787055": "type set by hand: the Wikidata one was misleading"
+    "Q85787055": "type set by hand: the Wikidata one was misleading",
+    "Q2944006": "type set by hand: the Wikidata one was misleading",
+    "Q16083635": "type set by hand: the Wikidata one was misleading",
+    "Q3519399": "type set by hand: the Wikidata one was misleading",
+    "Q122677713": "type set by hand: the Wikidata one was misleading",
+    "Q97190942": "type set by hand: the Wikidata one was misleading",
+    "Q513756": "type set by hand: the Wikidata one was misleading",
+    "Q3320374": "type set by hand: the Wikidata one was misleading",
+    "Q16086398": "type set by hand: the Wikidata one was misleading",
+    "Q3320221": "type set by hand: the Wikidata one was misleading",
+    "Q3582236": "type set by hand: the Wikidata one was misleading",
+    "Q16088394": "type set by hand: the Wikidata one was misleading",
+    "Q3581603": "type set by hand: the Wikidata one was misleading",
+    "Q12759415": "type set by hand: the Wikidata one was misleading",
+    "Q12758181": "type set by hand: the Wikidata one was misleading",
+    "Q20434876": "type set by hand: the Wikidata one was misleading",
+    "Q108211590": "type set by hand: the Wikidata one was misleading",
+    "Q108211346": "type set by hand: the Wikidata one was misleading",
+    "Q108211474": "type set by hand: the Wikidata one was misleading",
+    "Q108211466": "type set by hand: the Wikidata one was misleading",
+    "Q108211468": "type set by hand: the Wikidata one was misleading",
+    "Q108211570": "type set by hand: the Wikidata one was misleading",
+    "Q11193950": "type set by hand: the Wikidata one was misleading"
   },
   "partOfNames": {
     "Q10913999": {
