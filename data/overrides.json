@@ -4,19 +4,31 @@
       "nameSr": "Рајачке пимнице",
       "nameEn": "Rajac wine cellars",
       "typeSr": "винарски подруми",
-      "typeEn": "wine cellars"
+      "typeEn": "wine cellars",
+      "designations": [
+        "heritage_exceptional",
+        "unesco_tentative"
+      ]
     },
     "Q2944010": {
       "nameSr": "Рогљевачке пимнице",
       "nameEn": "Rogljevo wine cellars",
       "typeSr": "винарски подруми",
-      "typeEn": "wine cellars"
+      "typeEn": "wine cellars",
+      "designations": [
+        "heritage_exceptional",
+        "unesco_tentative"
+      ]
     },
     "Q2944012": {
       "nameSr": "Штубичке пимнице",
       "nameEn": "Štubik wine cellars",
       "typeSr": "винарски подруми",
-      "typeEn": "wine cellars"
+      "typeEn": "wine cellars",
+      "designations": [
+        "heritage_exceptional",
+        "unesco_tentative"
+      ]
     },
     "Q2400183": {
       "nameSr": "Седиште Главног народноослободилачког одбора за Србију",
@@ -238,14 +250,6 @@
       "typeSr": "тврђава",
       "typeEn": "fortress"
     },
-    "Q108211466": {
-      "typeSr": "винарски подруми",
-      "typeEn": "wine cellars"
-    },
-    "Q108211468": {
-      "typeSr": "винарски подруми",
-      "typeEn": "wine cellars"
-    },
     "Q108211570": {
       "typeSr": "индустријски комплекс",
       "typeEn": "industrial complex"
@@ -278,7 +282,9 @@
     "Q118214705",
     "Q22771836",
     "Q1118811",
-    "Q12747919"
+    "Q12747919",
+    "Q108211466",
+    "Q108211468"
   ],
   "_removedNotes": {
     "Q391195": "duplicate Šar planina mountain range; the national park Q1412844 is kept",
@@ -302,7 +308,9 @@
     "Q118214705": "same as Q16088014 (Peštersko polje)",
     "Q22771836": "Golija–Studenica biosphere reserve merged into Q16087985 (Golija Nature Park), which it is part of",
     "Q1118811": "Kopački rit is in Croatia",
-    "Q12747919": "An event (the Battle of Ljubić), not a place; its heritage status moves to the memorial on the site, Q16086292"
+    "Q12747919": "An event (the Battle of Ljubić), not a place; its heritage status moves to the memorial on the site, Q16086292",
+    "Q108211466": "register entry ПКИЦ 10, the same cellars as Q2944012 (Štubičke pimnice)",
+    "Q108211468": "register entry ПКИЦ 14, the same cellars as Q2944007 and Q2944010 (Rajac and Rogljevo)"
   },
   "_overrideNotes": {
     "Q12754271": "Wikidata has several coordinates; pinned to the one used before, the smallest-value pick would move it 110.1 km",
@@ -319,9 +327,9 @@
     "Q849517": "type set by hand: the Wikidata one was misleading",
     "Q969047": "type set by hand: the Wikidata one was misleading",
     "Q890652": "type set by hand: the Wikidata one was misleading",
-    "Q2944007": "type set by hand: the Wikidata one was misleading",
-    "Q2944010": "type set by hand: the Wikidata one was misleading",
-    "Q2944012": "type set by hand: the Wikidata one was misleading",
+    "Q2944007": "on the UNESCO Tentative List (Negotinske pivnice, 2010), not World Heritage as Wikidata says; protected as cultural heritage of exceptional importance (register ПКИЦ 10 and 14); type set by hand",
+    "Q2944010": "on the UNESCO Tentative List (Negotinske pivnice, 2010), not World Heritage as Wikidata says; protected as cultural heritage of exceptional importance (register ПКИЦ 10 and 14); type set by hand",
+    "Q2944012": "on the UNESCO Tentative List (Negotinske pivnice, 2010), not World Heritage as Wikidata says; protected as cultural heritage of exceptional importance (register ПКИЦ 10 and 14); type set by hand",
     "Q85787055": "type set by hand: the Wikidata one was misleading",
     "Q2944006": "type set by hand: the Wikidata one was misleading",
     "Q16083635": "type set by hand: the Wikidata one was misleading",
@@ -341,8 +349,6 @@
     "Q108211590": "type set by hand: the Wikidata one was misleading",
     "Q108211346": "type set by hand: the Wikidata one was misleading",
     "Q108211474": "type set by hand: the Wikidata one was misleading",
-    "Q108211466": "type set by hand: the Wikidata one was misleading",
-    "Q108211468": "type set by hand: the Wikidata one was misleading",
     "Q108211570": "type set by hand: the Wikidata one was misleading",
     "Q11193950": "type set by hand: the Wikidata one was misleading"
   },
