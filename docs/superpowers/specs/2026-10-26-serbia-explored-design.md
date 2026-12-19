@@ -1,7 +1,7 @@
 # Serbia Explored — Design
 
 **Date:** 2026-10-26
-**Status:** Draft, awaiting approval
+**Status:** Built and published at https://buka-buka-glasnost.github.io/serbia-explored/. Later decisions are dated where they appear.
 
 ## Intent and the why
 
@@ -71,7 +71,7 @@ One combined ranking across culture and nature:
 | 3 | Significant | Cultural heritage of great importance; special nature reserves; Ramsar sites | Shown |
 | 4 | Other protected | Uncategorised monuments; other protected nature | Hidden |
 
-A place takes its **highest** applicable tier. A place that's part of a larger UNESCO site (e.g. Đurđevi stupovi within Stari Ras and Sopoćani) appears as its own place at tier 1, and shows which site it belongs to.
+A place takes its **highest** applicable tier. A place that's part of a larger UNESCO site (e.g. Đurđevi stupovi within Stari Ras and Sopoćani) appears as its own place at tier 1, and shows which site it belongs to. Designations that Wikidata has wrong are corrected in the overrides file.
 
 ### Data pipeline
 
@@ -81,7 +81,7 @@ A build-time script (run by hand, not at app runtime) fetches from the sources a
 
 - Stable ID (Wikidata QID where available)
 - Name (Cyrillic original; English where Wikidata has one)
-- Type (monastery, fortress, archaeological site, national park, …) and culture/nature flag
+- Type (monastery, fortress, archaeological site, national park, …) and culture/nature flag. The type says what the place is ("monastery", "cave") rather than how it is protected ("heritage site"), wherever the source allows (*added 2026-12-17*)
 - Tier, and the designations behind it (shown as badges)
 - Coordinates
 - District and municipality
@@ -184,7 +184,7 @@ Considered:
 - **App:** React + TypeScript, built with Vite.
 - **Map:** Leaflet with OpenStreetMap-based tiles showing roads. Use a tile provider whose free tier/policy allows a public app (OSM's own tile servers have a strict usage policy).
 - **Data script:** Node/TypeScript, querying the Wikidata Query Service, Wikipedia, and OSM (Overpass) for boundaries; output static JSON/GeoJSON.
-- **Hosting:** Cloudflare Pages or GitHub Pages (free, static).
+- **Hosting:** GitHub Pages (free, static); Cloudflare Pages would also work.
 - **Storage:** IndexedDB via a small wrapper library.
 
 ## Constraints

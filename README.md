@@ -41,7 +41,7 @@ This rebuilds `public/data/places.json` and the area files from the upstream sou
 - Reports are written to `data/reports/`:
   - `dropped.csv`: places discarded by the pipeline, with the reason.
   - `missing-from-map.csv`: places that could not be reconciled with the map.
-  - `imprecise-coordinates.csv`: cultural places still on a rounded Wikidata position, for which no better source was found. Written by hand once, not by the pipeline.
+  - `imprecise-coordinates.csv`: cultural places still on a rounded Wikidata position, for which no better source was found. Kept by hand, not by the pipeline: delete a row once its place is fixed or checked.
 
 Commit the regenerated data files afterwards.
 
@@ -87,7 +87,7 @@ The type under a place's name ("манастир", "cave") comes from its Wikida
 
 Some Wikidata coordinates share one systematic error: about 0.6 km south and 2.1 km east of the real spot (measured on 60 places whose true position is known: 0.00534° and 0.02726°, give or take about 200 m). Where a village place shows exactly that offset from its village, the `shift` source undoes it; in the villages where it could be checked, this lands on the named church. They are applied as `lat`/`lon` patches; a patch in `overrides.json` wins.
 
-When a Wikidata item has several coordinates, the pipeline picks one deterministically (the smallest by value), and the build summary lists places whose coordinates are more than 1 km apart; pin the right one with a `lat`/`lon` patch. Patches re-derive what they invalidate: changing `designations` recomputes `tier` and `kind`, and changing `lat`/`lon` recomputes `districtId`, `municipalityId` and `inKosovo`, unless the same patch sets those fields itself. The build checks that every place's `tier` matches its designations, so set `designations` rather than `tier`.
+When a Wikidata item has several coordinates, the pipeline picks one deterministically (the smallest by value), and the build summary lists places whose coordinates are more than 1 km apart; pin the right one with a `lat`/`lon` patch. Patches re-derive what they invalidate: changing `designations` recomputes `tier` and `kind`, and changing `lat`/`lon` recomputes `districtId`, `municipalityId` and `inKosovo`, unless the same patch sets those fields itself. The build checks that every place's `tier` matches its designations, so set `designations` rather than `tier`. Do this too when Wikidata has the designation wrong: it marks the Negotin wine cellars as World Heritage, but they are only on UNESCO's Tentative List.
 
 The file is validated when it is loaded: only the keys `places`, `added`, `removed`, `partOfNames`, `_removedNotes` and `_overrideNotes` are allowed, patches may only use place fields, designations must be known values, and an id may not be both patched and removed. Unknown ids in `places` or `removed`, or an `added` id that already exists, make the build throw; when the id exists in Wikidata but the pipeline dropped it (for example for missing coordinates), the error names the reason. This is deliberate typo protection. See `pipeline/overrides.ts` and `src/shared/types.ts` for the exact shape.
 
